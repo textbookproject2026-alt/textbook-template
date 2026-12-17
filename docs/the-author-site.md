@@ -43,6 +43,10 @@ address and press **Email me a sign-in link**. Open the link from that email and
   someone from its **People** tab, which also lists what changed. Someone who
   joined before email sign-in shows as *needs an email address* until they sign in
   once more with GitHub and give one.
+- **Emails about reader suggestions.** Also on **People**, choose how you hear about
+  readers' proposals, notes and suggestions: **Once a day, as a summary** (the
+  default; nothing on a quiet day), **Each one as it comes**, or **No emails**. A
+  reader can mark something urgent: that comes at once, unless you chose No emails.
 
 The moon and sun button in the corner switches between dark and light. The site
 follows your computer's setting until you press it.
