@@ -339,32 +339,46 @@ If the page looks stale, force a fresh copy with **⌘ + Shift + R**.
 
 ### Reading the history
 
-Readers and authors see every change in three plain states:
+What readers saw is a **publish**, so the history counts publishes, not saves.
+Every save you make in the drafts is folded into the publish that took it live.
 
-- **Proposed**: a reader's proposed edit, paragraph note or suggestion, waiting
-  for you to accept or decline it.
-- **Being edited**: accepted into `drafts`, not yet published.
-- **Published**: on `main`, what readers see.
+Each chapter's **⋯ → Page history** works like Wikipedia's revision history:
 
-Each chapter's **⋯ → Page history** shows the chapter's changes in those
-states, with who made each (and their role badge: Author, Editor or
-Contributor), the date and a one-line summary. Every published version has
-**Show changes** (the words added and removed), **Read this version** (the page
-as it was, under a "You are reading the version of …" banner) and **Compare**
-(any two versions, or one with the page as it is now).
+- One row per published version, newest first: the date, the people behind it
+  (with their role badge: Author, Editor or Contributor), what they said they
+  changed, and its size in words (**+12 / −3 words**). A version with several
+  changes shows the first and "+2 more", which opens each change, who made it,
+  and a small **discussion** link to its pull request or issue.
+- **Minor** versions (only formatting, spacing or the page's details changed,
+  no word) are hidden until you tick **Show minor changes**.
+- **Changes** shows what that publish changed: only the changed paragraphs,
+  each with its ¶ number, removed words struck in red and added ones in green,
+  with a greyed paragraph either side and **Show whole page** for the rest.
+  **← Older change** and **Newer change →** step through the versions.
+- Pick any two versions with the two radio columns and press **Compare
+  selected versions**.
+- **Read** opens the page as it was, in the book's own layout, at an address
+  you can share (`?version=2026-04-12`), under a banner that steps older or
+  newer and back to the current version. Editing and margin comments are off
+  there.
+- A line at the top says what is accepted and waiting for the next publish,
+  and how many reader suggestions are waiting for you. **Suggestions** lists
+  them, and what was declined with the reason and comments.
 
-**⋯ → Book history** opens the book's `/history` page: a small chart with one
-lane per state and a dot per change (it works without JavaScript; tap a dot to
-read it), then every change in the book, filterable by chapter, person and
-state. Releases (the yearly `v*` tags, see `releasing-versions.md`) show as
-milestones, each linking to the book as it was on GitHub.
+**⋯ → Book history** opens the book's `/history` page: a bar per month of what
+was published (releases, the yearly `v*` tags, see `releasing-versions.md`,
+as labelled rules), then every change in the book by day. Pick a month, a page,
+a person or a state (Published, Waiting to be published, Suggestions,
+Declined); the filters are links, so a filtered view can be shared, and they
+work without JavaScript.
 
-The summaries come from the edit summary given with a change, else the commit
-message. The build writes the published and drafts states into
-`/.well-known/history.json`; the Proposed ones are asked for when a reader opens
-the history, so they are never more than two minutes old. In the author site,
-**History** shows the same three states, and **Publish** says how many changes
-it will move from Being edited to Published.
+Bots, the platform's own housekeeping and generated pages are never listed, and
+neither are saves that left the words as they were. The summaries come from the
+edit summary given with a change, else its commit message. The build writes the
+versions into `/.well-known/history.json`; open suggestions are asked for when a
+reader opens the history. In the author site, **History** shows the same
+published versions at the top, then every saved change, which is where
+**Restore** is.
 
 ---
 
