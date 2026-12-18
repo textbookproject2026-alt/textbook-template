@@ -354,9 +354,11 @@ statistics**, directly under it, opens the public statistics on that page.
 - **Coming next** (only when there is something): what you accepted that goes to
   readers at the next publish, readers' open suggestions, and, under
   **Declined**, what was declined with the reason and comments.
-- Then one **row per published version**, newest first, under month headings:
-  the date, what changed with the people under it, and its size in words
-  (**+12 −3**). Only Authors and Editors get a badge. On the whole book, the
+- Then one **row per page per day**, newest first, under month headings: the
+  date, what changed with the people under it, and its size in words
+  (**+12 −3**). Several publishes of a page on one day are one row with the
+  day's net change; a day that ended with the same words is a minor row. The
+  newest 10 rows show first, then **Show n older versions**. Only Authors and Editors get a badge. On the whole book, the
   page's title sits small above what changed. Tap a row to open it: the changed
   paragraphs with their ¶ numbers, removed words struck and added ones
   highlighted, with a greyed paragraph either side; then **Read this version**
