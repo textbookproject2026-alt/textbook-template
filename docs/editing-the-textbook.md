@@ -340,48 +340,42 @@ If the page looks stale, force a fresh copy with **⌘ + Shift + R**.
 ### Reading the history
 
 What readers saw is a **publish**, so the history counts publishes, not saves.
-Every save you make in the drafts is folded into the publish that took it live.
+Every save you make in the drafts is folded into the publish that took it live,
+and several publishes of a page on one day are one version of it.
 
-Each book has one **History** page, `/history`. **⋯ → History** on a chapter
-opens it on that chapter, under a chip with its title; the chip's **✕** shows
-the whole book. From the front page it opens on the whole book. **⋯ → Book
-statistics**, directly under it, opens the public statistics on that page.
+History is read by looking at the page itself, as on the Wayback Machine:
 
-- A **timeline** at the top: a dot per publish, months labelled under the line,
-  releases (the yearly `v*` tags, see `releasing-versions.md`) as labelled
-  ticks, the newest dot filled. A dot jumps to its row; dots that would overlap
-  become one with a count.
-- **Coming next** (only when there is something): what you accepted that goes to
-  readers at the next publish, readers' open suggestions, and, under
-  **Declined**, what was declined with the reason and comments.
-- Then one **row per page per day**, newest first, under month headings: the
-  date, what changed with the people under it, and its size in words
-  (**+12 −3**). Several publishes of a page on one day are one row with the
-  day's net change; a day that ended with the same words is a minor row. The
-  newest 10 rows show first, then **Show n older versions**. Only Authors and Editors get a badge. On the whole book, the
-  page's title sits small above what changed. Tap a row to open it: the changed
-  paragraphs with their ¶ numbers, removed words struck and added ones
-  highlighted, with a greyed paragraph either side; then **Read this version**
-  (the page as it was, at an address you can share, `?version=2026-04-12`, under
-  a banner that steps older and newer) and **Compare with** any other version
-  or the current text.
-- **Filter** chooses a person, a state or **Show minor changes** (versions where
-  only formatting, spacing or the page's details changed). Filters are links, so
-  a filtered view can be shared, and they work without JavaScript.
+- **⋯ → History** on a page opens that page as it is now, in history mode: a bar
+  at the top says **Current version · last changed 11 Dec 2026** and who changed
+  it, and what that change did is marked in the text, removed words struck in
+  red, added words in green, with the ¶ numbers as always. **‹** steps back a
+  version (**As it was on 30 Nov 2026**, down to **First published**) and
+  **›** forward. **Next change ↓** jumps from one change to the next; long
+  stretches nothing changed in fold to one line, **¶ 4–8 unchanged**, which opens
+  on a tap. **Compare with…** picks another date and shows everything that changed
+  between the two. **Back to today** leaves history mode; **Whole book** opens the
+  book's grid.
+- **The book's `/history` page** is one grid: the book's pages down the side, in
+  Contents order (concept pages in one row that opens), months along the top, the
+  newest on the right. A filled square is a month that page changed; the darker,
+  the more it changed, measured against the book's own changes. Tap a square to
+  read the page as it was at the end of that month. Releases (the yearly `v*`
+  tags, see `releasing-versions.md`) are marked on their month.
 
-What changed is said in words: the edit summary given with a change, as
-written; without one, the history says it from the change itself, for example
-`¶ 3: “breaks” → “updates”`, `Edits to ¶ 2, 5 and 9` or `First published`.
-A note from a reader shows as `Note on ¶ 1` and its first words.
+Every one of these is a plain link or page, so it all works without JavaScript,
+and every address can be shared. Suggestions, notes and what you declined aren't
+in readers' history: they are yours, on the author site. A reader's **Follow your
+suggestion** link opens the page as it was when the suggestion went live, at its
+paragraph, or until then the suggestion's own page on GitHub.
 
 Only real people are named. Bots, the platform's own housekeeping, generated
 pages and anything named like "Claude" never are, and neither are the names
 listed under `hide:` in `community/credit-overrides.yml` (the same list the
-contributors page uses). Their changes still count; the row just has no name.
+contributors page uses). Their changes still count; the bar just names nobody for them.
 
-In the author site, **History** shows the same page at the top (on the page you
-came from, or the whole book), then every saved change, which is where
-**Restore** is.
+In the author site, **History** shows the same grid at the top, then what is
+yours alone: what readers proposed, what is waiting to be published, what was
+declined, and every saved change, which is where **Restore** is.
 
 ---
 
