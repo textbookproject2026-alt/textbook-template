@@ -195,7 +195,7 @@ const repo = await ask("Content repository:", {
 const liveBranch = await ask("Live branch:", { def: "main" });
 const draftsBranch = await ask("Drafts branch (never the same as live):", {
   def: "drafts",
-  validate: (v) => (v === liveBranch ? "It must differ from the live branch: that difference is what keeps the browser editor off the live book." : null),
+  validate: (v) => (v === liveBranch ? "It must differ from the live branch: that difference is what keeps edits off the live book until they are published." : null),
 });
 
 say("");
@@ -234,15 +234,6 @@ const site = {
 const onShared = Boolean(sharedSuffixOf(site.domain));
 if (onShared) say(`\nNote: ${site.domain} is on a shared platform suffix, so this book can only be registered as a preview.`);
 
-const wantsCms = await yes("\nWill trusted contributors use the browser editor (the CMS)?", "n");
-say("");
-say("The entry is written with cms.enabled " + (wantsCms ? "true" : "false") + ".");
-if (wantsCms) {
-  say("The CMS also needs a host of its own and a line in the relay's allowlist,");
-  say("neither of which exists yet for this book. Until both are done, the entry");
-  say("carries cms.host: null and sign-in will not work. SETUP.md, step 9.");
-}
-
 // --- the proposed entry -----------------------------------------------------
 
 const entry = {
@@ -259,7 +250,8 @@ const entry = {
   site,
   annotations: { hypothesis_groups: [] },
   suggest_edit: { enabled: true, counted_from: null },
-  cms: { enabled: wantsCms, host: null },
+  // The Sveltia CMS is retired (19 Dec 2026); the registry still requires the block.
+  cms: { enabled: false, host: null },
   editions: null,
 };
 
@@ -362,7 +354,7 @@ say("\nWritten.");
 
 say("");
 say("The managed files (README.md, CONTRIBUTING.md,");
-say("admin/config.yml) can be rendered now from the PROPOSED entry, so the repo");
+say(".lycheeignore) can be rendered now from the PROPOSED entry, so the repo");
 say("reads as this book rather than as the template. They will say things no");
 say("platform owner has agreed to yet, and must be re-rendered after the merge:");
 say("  node configure.mjs");

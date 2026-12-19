@@ -27,8 +27,8 @@ that is not in the registry does not exist to any of them.
 That is why this template is **content plus one renderer**, and not a working
 site. The site is built by the platform's builder,
 [`quartz-book`](https://github.com/textbookproject2026-alt/quartz-book), the same
-way for every book: one design, the graph, Hypothes.is, the Edit / History /
-Suggest row and paragraph numbers, all from one place.
+way for every book: one design, the graph, the header (Contribute, History and
+the rest) and paragraph numbers, all from one place.
 
 ## What is in here
 
@@ -39,12 +39,10 @@ Suggest row and paragraph numbers, all from one place.
 | `glossary.md` | The glossary. It must exist, at the top: the author site writes approved glossary terms into it |
 | `index.md` | The front page. Not in the template: `scripts/new-book.mjs` writes it once from `scripts/seed-index.md`, and from then on it is an ordinary page |
 | `textbook.config.json` | The slug, and nothing else |
-| `admin/index.html` | The browser editor's page. Tooling, never published with the book |
-| `templates/admin/config.yml` | **The CMS collections file.** One collection per folder, `format: raw`, writing to the drafts branch |
-| `templates/` | Every generated file: `README.md`, `CONTRIBUTING.md`, `admin/config.yml` |
+| `templates/` | Every generated file: `README.md`, `CONTRIBUTING.md`, `.lycheeignore` |
 | `configure.mjs` | Renders `templates/` from the slug plus this book's registry entry |
 | `scripts/new-book.mjs` | The interactive start: writes the config and a **proposed** registry entry |
-| `.github/workflows/` | `nudge` (tells the builder a branch moved), `lint` and `link-check` (callers of the platform's `book-lint.yml` and `book-link-check.yml` `@main`; a book-specific link to skip goes in an optional `.lycheeignore`), `apply-config`, `weekly-snapshot`, and four Sunday callers of the platform's reusable workflows: `backup-annotations`, `contributors`, `derivatives`, `dashboard` (skipped in the template repo itself), and `decision-notice`, which tells a signed-in contributor the authors' decision when their proposal or paragraph note is closed. `contributors` also writes the credit ledger and runs when `community/credit-overrides.yml` changes |
+| `.github/workflows/` | `nudge` (tells the builder a branch moved), `lint` and `link-check` (callers of the platform's `book-lint.yml` and `book-link-check.yml` `@main`; a book-specific link to skip goes in an optional `.lycheeignore`), `apply-config`, `weekly-snapshot`, and Sunday callers of the platform's reusable workflows: `contributors`, `derivatives`, `dashboard` (skipped in the template repo itself); `backup-annotations` runs by hand only while no book loads Hypothes.is, and `decision-notice`, which tells a signed-in contributor the authors' decision when their proposal or paragraph note is closed. `contributors` also writes the credit ledger and runs when `community/credit-overrides.yml` changes |
 | `docs/` | The book's maintainer, author, contributor and student guides, generalised from book one's. Start at `docs/README.md` |
 
 ## One config value, and a registry

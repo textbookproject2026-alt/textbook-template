@@ -1,5 +1,10 @@
 # Moderating reader comments
 
+> **Not in use (19 Dec 2026).** No book loads Hypothes.is (margin comments are coming
+> soon for classes), and the browser editor this page mentions is retired. Reader
+> suggestions and proposed edits are handled in the author site: see
+> [`the-author-site.md`](the-author-site.md). Kept for when margin comments return.
+
 Readers can highlight any sentence on the textbook site and attach a comment. This page describes a **15-minute weekly routine** for keeping on top of those comments. Fifteen minutes is the whole budget — when the time is up, stop. Anything left will still be there next week, and nothing breaks if a comment waits.
 
 Pick a fixed slot (Monday morning works well) and treat it as the only time you look. Comments are a slow-moving conversation, not a support queue.
@@ -21,8 +26,6 @@ So honest moderation, today, is four moves and no more:
 
 Deleting your *own* replies is always possible. Someone else's comment is theirs.
 
-[SCREENSHOT: a single annotation in the sidebar with its ⋮ menu open, showing the Flag option]
-
 ---
 
 ## Where to look
@@ -37,13 +40,9 @@ To see just one kind of comment, add a tag to the end of the same link: `+tag:co
 
 Comments stay attached to the address they were made on. If the book ever moves to a new address, the old comments stay on the old one, and you search that address separately — which is why a book's address is chosen once and kept. The same holds for a single page: its address comes from its file's name and folder, so renaming or moving the file leaves its comments behind at the old address.
 
-[SCREENSHOT: the hypothes.is search page showing the site-wide result list, with the "N Matching Annotations" count visible at the top]
-
 **2. One page at a time.** Every page of the textbook shows a small badge in the row under the title, after "Edit on GitHub · View revision history · Suggest an edit" — it reads **"3 annotations"**, or **"Annotate this page"** when there are none. Click it to open the sidebar on that page and read the comments in context. Use this when you're already reading a chapter, or when the site-wide search points you at a page and you want to see the highlight in place.
 
 Three things about the count, so it never misleads you. It counts the **public layer only** — a private group, if a coordinator runs one, is not in it. It is read when the page loads, so after you reply the number does not tick up until you reload. And if it cannot reach Hypothes.is at all, the badge simply doesn't appear: a missing badge means the count failed, never that the count is zero.
-
-[SCREENSHOT: the row under a chapter title showing "Edit on GitHub · View revision history · Suggest an edit" and the annotation count badge]
 
 ---
 
@@ -82,8 +81,6 @@ Open the site-wide search, work down from the newest comment, and stop when the 
 
 Every page carries a **Suggest an edit** button in the row under the title. A reader clicks it, gets a small form — their name, their email, the page (filled in for them), what they'd change, and optionally why — and sends it. No account, no login, no GitHub. It is the lightest way into the book and the one most readers will ever use.
 
-[SCREENSHOT: the "Suggest an edit" form open over a chapter page, showing the name, email, page, suggested change and why fields]
-
 **Where it goes, and what isn't yours.** Each submission is filed automatically, by the platform's shared suggest-edit service, as an issue on this book's GitHub repository, labelled `suggested-edit` and `needs-triage` and signed `textbook-suggest-edit[bot]`. You do not need a GitHub account and you never open the issue yourself. Labelling it, replying to the reader, and closing it when it's dealt with are the maintainer's job — `needs-triage` is simply the maintainer's marker for "nobody has looked at this yet", and it comes off once someone has. The words are here only so they aren't a mystery if you see them.
 
 **What reaches you** is the substance: the page, what the reader says is wrong, and what they think it should say. One decision per suggestion, and there are only three:
@@ -103,8 +100,6 @@ A handful of trusted contributors can edit chapters in a web page. Their guide i
 **Where you look.** The editor is at your book's editor address (the registry's `cms.host`; `docs/the-browser-editor.md`). You sign in with your own GitHub login — the technical contact sets that up once, and it is the only place in your routine where such an account is used; you never visit GitHub itself. Inside, entries sit in three columns: **Draft**, **In review**, **Ready**.
 
 **In review** is your column. It means a contributor has finished and would like your eyes on it.
-
-[SCREENSHOT: the browser editor's workflow view, with the Draft, In review and Ready columns and one entry sitting in In review]
 
 **What you do per entry.** Open it and read the proposed text against the chapter it changes. Then one of two things:
 

@@ -1,13 +1,12 @@
 name: Backup annotations
 
-# The margin's annotations, weekly, to the `backups` branch. With no
-# HYPOTHESIS_API_TOKEN secret the run is green and skips the backup (no per-book token
-# by default).
+# The margin's annotations to the `backups` branch, by hand only: no book loads
+# Hypothes.is at present (margin comments are coming soon for classes), so the weekly
+# schedule is off (19 Dec 2026). With no HYPOTHESIS_API_TOKEN secret the run is green
+# and skips the backup.
 # The job is the platform's: quartz-book's book-backup-annotations.yml, called at `stable`
 # (BOOK-ONE-TO-QUARTZ §8 steps 14 and 23). Skipped in the template repo itself.
 on:
-  schedule:
-    - cron: "0 3 * * 0"
   workflow_dispatch:
 permissions:
   contents: write

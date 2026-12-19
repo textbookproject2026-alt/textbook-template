@@ -19,12 +19,10 @@ is kept.
 |---|---|
 | [The site doesn't show a change I sent live](#the-site-doesnt-show-a-change-i-sent-live) | You, then the technical contact |
 | [The site looks different, or a control is missing](#the-site-looks-different-or-a-control-is-missing) | The technical contact |
-| [An annotation vanished or moved to the wrong text](#an-annotation-vanished-or-moved-to-the-wrong-text) | You |
-| [Edit on GitHub gives a 404](#edit-on-github-gives-a-404) | The technical contact |
+| [History or a link on the page gives a 404](#history-or-a-link-on-the-page-gives-a-404) | The technical contact |
 | [The suggest-edit form shows an error](#the-suggest-edit-form-shows-an-error) | The technical contact |
 | [Analytics show no data](#analytics-show-no-data) | You, then the technical contact |
 | [A weekly job failed](#a-weekly-job-failed) | The technical contact |
-| [The browser editor won't sign in](#the-browser-editor-wont-sign-in) | The technical contact |
 | [The author site won't sign in, or shows nothing waiting](#the-author-site-wont-sign-in-or-shows-nothing-waiting) | You, then the technical contact |
 
 ---
@@ -78,9 +76,6 @@ repository controls them, so there is nothing here to edit or send live.
   them.
 - **Is Suggest an edit missing from every page?** The book's registry entry
   decides whether it is shown at all.
-- **Is the badge or the sidebar missing?** That is usually your browser or
-  network blocking Hypothes.is; see *If something doesn't work* on the site's
-  own `/how-to-comment` page.
 
 **Fix:** report it to the technical contact with a page address. A change to the
 platform's design reaches every book at once, so if it looks deliberate, it may
@@ -88,43 +83,12 @@ be; the platform owner can say.
 
 ---
 
-## An annotation vanished or moved to the wrong text
-
-**You fix this — and usually there is nothing to fix.**
-
-Hypothes.is remembers the exact wording a comment was left on plus a little of
-the text either side, then goes looking for it each time the page loads. Editing
-that text has three possible outcomes, and all three are normal.
-
-**Check:**
-
-- **Did you edit the passage it was attached to?** If yes, this is expected
-  behaviour, not a fault.
-- **Is it in the orphans area of the sidebar?** If the passage is substantially
-  gone, the comment can't find its place and moves there. The comment survives;
-  the link to a specific phrase doesn't.
-- **Does the phrase you changed appear more than once on the page?** This is the
-  one to watch. The search can settle on the *next* occurrence — no orphan, no
-  warning, the highlight is simply now on the wrong text. Seen live: changing
-  "the chapter" to "this chapter" moved a highlight to the following "the
-  chapter" further down.
-
-**Fix:** nothing to repair. Don't leave a typo in to preserve an anchor. If the
-highlight has jumped, say so in your reply — *"fixed, thanks. Heads up, your
-highlight has shifted to another spot on the page."* Before a **large** rewrite
-of a chapter that carries comments, ask the technical contact to run the
-annotation backup by hand first; it takes two minutes and only helps beforehand.
-
----
-
-## Edit on GitHub gives a 404
+## History or a link on the page gives a 404
 
 **The technical contact fixes this.**
 
-The link is made from the page's source file when the site is built: the
-repository, the branch the site was built from (the live branch on the live
-site, `drafts` on the drafts preview), and the file's path. A 404 means that file
-isn't at that path on that branch any more.
+The page's links and its History pages are made from its source file when the
+site is built. A 404 usually means the file isn't at that path any more.
 
 **Check:**
 
@@ -157,7 +121,7 @@ you which if you read the wording.
   working; it rejected this particular submission. Usually a rate limit, sometimes
   a validation rejection.
 - **The generic message** — *"Something went wrong sending your suggestion —
-  nothing was lost. Try again in a moment, or use Edit on GitHub above."* — means
+  nothing was lost. Try again in a moment."* — means
   nothing answered at all: the backend is down, the network dropped, or the
   ten-second timeout ran out.
 - **Did it actually land anyway?** Check **Waiting for you** in the author's
@@ -232,34 +196,6 @@ wrong. The platform's
 [`SCHEDULED-JOBS.md`](https://github.com/textbookproject2026-alt/textbook-registry/blob/main/docs/SCHEDULED-JOBS.md)
 (Part 3 covers the template's jobs, which this book started with) is the full diagnostic guide — it is written for
 whoever is looking at the Actions tab, which is not you.
-
----
-
-## The browser editor won't sign in
-
-**The technical contact fixes this.**
-
-The editor at your book's editor address (the registry's `cms.host`) signs people in with their own
-GitHub account through a sign-in relay that every book on the platform shares.
-Three things break it, and they look different.
-
-**Check:**
-
-- **The GitHub popup opens and closes and you're still signed out.** That's the
-  relay — the sign-in never completed. It is configuration, not the contributor.
-- **The editor loads but looks old, or a chapter that exists isn't listed.** That
-  is the other one: the Cloudflare Pages project has disconnected from Git and
-  stopped rebuilding. It has happened before and it will happen again.
-- **Can they sign in but not save?** Different thing entirely — they have a
-  GitHub account but haven't been granted access to the repository yet. The
-  technical contact grants it; the contributor needs to have supplied their
-  GitHub username.
-
-**Fix:** all three go to the technical contact. Say which of the three it looks
-like, and include the contributor's GitHub username if it's the third. (The
-first is the platform owner's in the end — the relay and its list of allowed
-editors are shared; the other two are this book's. `docs/the-browser-editor.md`
-has the detail.)
 
 ---
 
