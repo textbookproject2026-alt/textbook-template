@@ -27,8 +27,7 @@ There are four ways in. Use whichever suits the change.
 | Where | Good for |
 |---|---|
 | **The author site** (`docs/the-author-site.md`) | Bringing in a Word chapter, linking citations and concept pages, the glossary, reader suggestions, accepting draft changes, and **Going live** |
-| **The browser editor**, if the book has one (`docs/for-trusted-contributors.md`) | Small edits in a web page. It is the trusted contributors' door too |
-| **GitHub's own editor** | A quick fix to one file: open the file on GitHub, press the pencil, and commit. Use the **Edit on GitHub** link on the drafts preview (below), which opens the file on `drafts` |
+| **GitHub's own editor** | A quick fix to one file: open the file on `drafts` on GitHub, press the pencil, and commit |
 | **Obsidian**, if you already use it | Longer writing sessions on your own Mac. Your copy has to reach GitHub somehow, and nothing in the book sets that up: agree it with the technical contact and write it down in `docs/what-this-book-runs-on.md` |
 
 **The drafts preview.** `drafts` is built as a website of its own, at
@@ -54,11 +53,11 @@ that runs itself.
 | `assets/` | Every image in the book, in one subfolder per chapter: `assets/chapter-05/`. |
 | `glossary.md` | The list of terms with the chapter each was first used in. **Written by the author site**, not by hand: terms you approve there are spliced in alphabetically, and your own wording is never rewritten. See `docs/the-author-site.md` before reorganising it. |
 | `index.md` | The front page. An ordinary page: edit it like a chapter. Its frontmatter lists the book's authors. |
-| `templates/` | The source of the two files GitHub shows to visitors (`README.md`, `CONTRIBUTING.md`) and of the browser editor's settings. |
+| `templates/` | The source of the two files GitHub shows to visitors (`README.md`, `CONTRIBUTING.md`). |
 | `community/` | Only if the book runs the optional weekly jobs: the pages they write (contributors, project health). Don't edit them by hand; they get overwritten. A new book has none. |
 | `textbook.config.json` | The book's platform name (`slug`), and nothing else. The title, maintainer, address and licence are in the platform registry — `docs/changing-settings.md` says how to change them. |
 | `docs/` | These handover guides, including this one. |
-| `scripts/`, `.github/`, `admin/`, `configure.mjs` | Machinery. Ignore entirely. |
+| `scripts/`, `.github/`, `configure.mjs` | Machinery. Ignore entirely. |
 
 **Only `index.md`, `chapters/`, `assets/`, `glossary.md` and `community/` reach
 readers.** The platform's builder publishes those and nothing else, so nothing
@@ -326,16 +325,14 @@ Open the book's address (the registry's `site.domain`) and give it two minutes:
 - The images are all present, the right way up, in the right places.
 - A concept link (`[[Opportunity Cost]]`) shows a preview on hover and opens
   the concept page on click.
-- Under the chapter title there is a row reading **Edit on GitHub · View
-  revision history · Suggest an edit**, a small badge saying either
-  *"Annotate this page"* or *"N annotations"*, and a **¶ Numbers** button.
+- The header at the top has **Contribute** (Edit this page, Note to the authors),
+  the **Aa** menu (which also turns paragraph numbers on and off) and **⋯**
+  (Cite, History and the rest).
 - Paragraph numbers ¶1, ¶2 … are in the margin. Clicking one copies a link to
   that paragraph. The numbers are counted afresh at every build, so adding a
   paragraph renumbers the ones after it.
 
 If the page looks stale, force a fresh copy with **⌘ + Shift + R**.
-
-[SCREENSHOT: a chapter on the live site, with the Edit on GitHub · View revision history · Suggest an edit row under the title]
 
 ### Reading the history
 
@@ -429,23 +426,17 @@ a chapter, and proposals are reviewed before they reach `drafts`. Deciding
 whether a change is *right for the book* is yours; getting it into `drafts` is
 not.
 
-**The suggest-edit form files reader corrections.** Every page carries a
-**Suggest an edit** button. A reader describes what's wrong — no account, no
-login — and the suggestion goes into a review queue, not into the book. It
+**Readers send corrections from the page.** Every page's **Contribute** menu has
+**Edit this page** (a proposed change to the text) and **Note to the authors** (no
+account). Both go into a review queue in the author site, not into the book. It
 reaches you as a decision: fix it, or don't. Everything around that decision is
 handled for you. `docs/moderating-comments.md` covers what to do with each one.
-
-**Trusted contributors write in a browser editor.** A few people can edit
-chapters in a web page. What they write goes into a holding area — no button in
-that editor reaches the live site. You read their text and decide whether it
-belongs in the book.
 
 **Automated jobs may run every week, unattended.** A new book starts with
 three: a Sunday snapshot of the book (see
 [`weekly-snapshots.md`](weekly-snapshots.md)), a link check, and a Monday job
 that brings the generated files up to date with the platform registry. If the
-book later adds the optional jobs — an annotation backup, a contributors page, a
-project health page — those write files on their own too. Nobody starts them and
+book later adds the optional jobs — a contributors page, a project health page — those write files on their own too. Nobody starts them and
 nobody needs to check them weekly — the platform's
 [`SCHEDULED-JOBS.md`](https://github.com/textbookproject2026-alt/textbook-registry/blob/main/docs/SCHEDULED-JOBS.md)
 is there for whoever does look.

@@ -2,29 +2,21 @@
 
 GENERATED from `templates/CONTRIBUTING.md` by `configure.mjs`. Edit the template.
 
-Corrections are as welcome as chapters. There are three ways in, lightest first.
+Corrections are as welcome as chapters. There are two ways in, both from the
+**Contribute** menu at the top of every page of __SITE_URL__.
 
-## 1. Suggest an edit
+## 1. Edit this page
 
-Every page of __SITE_URL__ carries a **Suggest an edit** button. No account is
-needed. It becomes an issue on this repository, labelled `suggested-edit`, with
-your email address masked. Nothing you type can mention or notify anyone.
+Change the text itself, in the page, and send it as a proposal. You sign in with
+GitHub; the authors review every proposal before it reaches the book.
 
-## 2. Edit on GitHub
+## 2. Note to the authors
 
-Every page also links to its own source file here. With a free GitHub account you
-can propose a change as a pull request, and a maintainer reviews it.
+No account needed. Say what's wrong or what could be better; it reaches the
+authors as an issue on this repository, labelled `suggested-edit`, with your
+email address masked. Nothing you type can mention or notify anyone.
 
-## 3. The browser editor
-
-For trusted contributors: a web editor where you edit chapters without Obsidian or
-a terminal. Ask __MAINTAINER__ for access. Everything it saves goes to the
-`__DRAFTS_BRANCH__` branch as a reviewable pull request; it cannot touch the live
-book.
-
-Signing in there gives the editor a GitHub token with the scope the shared relay
-requests, which is broader than this repository. Only sign in if you are content
-with that.
+Margin comments are coming soon for classes.
 
 ## House rules for the text
 

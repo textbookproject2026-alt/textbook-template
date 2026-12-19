@@ -43,10 +43,9 @@ was topical two years ago.
 
 **2. Every chapter is the version you mean to ship.** Open each one and check
 the top: the title heading is right, and nothing is half-finished below it.
-Anything still in the browser editor's holding area is *not* in the book — if
-there is accepted work sitting in **Ready** that you want in this release, tell
-the technical contact now rather than after the tag exists. See
-`docs/moderating-comments.md`.
+Anything still waiting in the author site's **Drafts** is *not* in the book — if
+there is accepted work there that you want in this release, publish it now
+rather than after the tag exists.
 
 **3. The front page is accurate.** Every chapter in the book is listed, in the
 right order, with a description that still describes it (`index.md` — see

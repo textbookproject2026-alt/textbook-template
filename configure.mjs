@@ -114,9 +114,7 @@ if (!book && CANDIDATE) {
 
 if (book.status === "retired") fail(`book "${config.slug}" is retired. A retired book's files are not regenerated.`);
 if (book.status === "live" && !book.site?.domain) fail(`book "${config.slug}" is live but has no site domain.`);
-// admin/config.yml's `branch:` is the line that keeps the browser editor off the live
-// book. The registry's CI enforces this too; checked again here because this is where
-// it is written.
+// Edits go to the drafts branch, never the live one. The registry's CI enforces this too.
 if (!book.content?.drafts_branch) fail(`book "${config.slug}" has no content.drafts_branch.`);
 if (book.content.drafts_branch === book.content.live_branch)
   fail(`book "${config.slug}" has drafts_branch equal to live_branch ("${book.content.live_branch}").`);
@@ -141,7 +139,6 @@ const tokens = {
   __SITE_DOMAIN__: book.site?.domain,
   // Derived, never stored (DESIGN §0b: store facts, not URLs built from them).
   __SITE_URL__: book.site?.domain ? `https://${book.site.domain}` : null,
-  __CMS_AUTH_RELAY__: registry.platform?.cms_auth_relay,
 };
 
 const filled = Object.fromEntries(Object.entries(tokens).filter(([, v]) => isSet(v)).map(([k, v]) => [k, String(v)]));
@@ -158,10 +155,9 @@ async function walk(dir) {
   return out;
 }
 
-// A file that must render completely. A placeholder left in it ships something
-// broken rather than something incomplete: a CMS pointed at a repo called
-// __CONTENT_REPO__.
-const STRICT = new Set(["admin/config.yml"]);
+// Files that must render completely (a placeholder left in one ships something broken
+// rather than incomplete). None at present.
+const STRICT = new Set();
 
 let sources;
 try {

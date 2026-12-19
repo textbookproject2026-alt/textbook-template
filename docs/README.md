@@ -35,8 +35,9 @@ If you're inheriting this book, read these first:
   answer what people sent in, and go live.
 - **[`word-to-markdown.md`](word-to-markdown.md)**: writing a chapter in Word so
   it converts cleanly.
-- **[`moderating-comments.md`](moderating-comments.md)**: reader comments,
-  suggested edits and draft edits.
+- **[`moderating-comments.md`](moderating-comments.md)**: *not in use* (it
+  describes Hypothes.is comments and the retired browser editor); reader
+  suggestions are handled in the author site (`the-author-site.md`).
 - **[`changing-settings.md`](changing-settings.md)**: the title, maintainer,
   address and licence, which are the platform registry's to change.
 - **[`weekly-snapshots.md`](weekly-snapshots.md)**: where the Sunday snapshots
@@ -47,23 +48,19 @@ If you're inheriting this book, read these first:
 - **[`troubleshooting.md`](troubleshooting.md)**: what has actually gone wrong,
   and who fixes it.
 
-## For trusted contributors and students
+## For contributors and students
 
-- **[`for-trusted-contributors.md`](for-trusted-contributors.md)**: editing
-  chapters in the browser editor.
-- **How to comment in the margins**, for students, is not in this folder: the
-  platform's builder adds it to every book's site, at `/how-to-comment`.
+- Readers contribute from each page's **Contribute** menu (**Edit this page**,
+  **Note to the authors**); `CONTRIBUTING.md` says how. Margin comments are coming
+  soon for classes.
 
 ## For the book's technical contact
 
 - **[`what-this-book-runs-on.md`](what-this-book-runs-on.md)**: the book-level
   inventory, and where the reading site comes from.
-- **[`the-browser-editor.md`](the-browser-editor.md)**: the optional browser
-  editor: its host, its generated config, contributor access.
-
-- **[`annotation-restore.md`](annotation-restore.md)**: the Sunday annotation
-  backup, which runs only once the book has a Hypothes.is token, and what
-  restoring from it really involves.
+- **[`annotation-restore.md`](annotation-restore.md)**: *not in use* (no book
+  loads Hypothes.is, and the backup isn't scheduled); kept for when margin
+  comments return.
 
 ## Not included, and where to find it
 
@@ -73,5 +70,5 @@ If you're inheriting this book, read these first:
 
 Editions are machinery a new book doesn't start with.
 
-**Screenshots.** The `[SCREENSHOT: …]` markers are images that haven't been
-taken yet. Leave them as markers until someone shoots the real thing.
+**Screenshots.** These guides have none; where a picture would help, the text
+says what you will see.

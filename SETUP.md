@@ -30,15 +30,13 @@ without anyone's permission.
 
 **The platform owner** (`textbookproject2026-alt` today) holds everything shared:
 the registry and the review on it, the portal zone `confused4now.org`, the
-suggest-edit GitHub App and its Vercel project, the CMS auth relay and its
-allowlist, the portal, and the builder (`quartz-book`) with the Cloudflare account
-every book is served from. Five steps need them and cannot be worked around:
+suggest-edit GitHub App and its Cloudflare Worker, the portal, and the builder (`quartz-book`) with the Cloudflare account
+every book is served from. Four steps need them and cannot be worked around:
 
 1. Creating the book's Pages project.
 2. Merging the registry entry (`textbook-registry/.github/CODEOWNERS`).
 3. The DNS record and custom domain for `<slug>.confused4now.org`.
-4. Adding a CMS host to the relay's `ALLOWED_DOMAINS`.
-5. Watching the deploy that carries the new registry into production, and the
+4. Watching the deploy that carries the new registry into production, and the
    book's first build.
 
 > **One person holds both gates today.** The design assumes the registry review
@@ -59,18 +57,15 @@ book hang off it. It is **never changed and never reused**, even after the book
 is retired — CI rejects any pull request that removes a slug that has ever been
 on `main`. A retired book keeps its slug so nothing else can take it.
 
-**The address.** Hypothes.is anchors every annotation to the page URL it was made
-on, and there is no bulk move. Moving a book's domain later strands every
-annotation made before the move, permanently; book one has done this twice and
-`MULTI-BOOK-HOSTING.md` §1a counts the cost. Pick the address you intend to keep.
-If an institutional address is coming later, wait for it, or accept that the
-margin starts again when it arrives.
+**The address.** Pick the address you intend to keep. Links, citations and (once
+margin comments arrive for classes) comments are anchored to page addresses;
+`MULTI-BOOK-HOSTING.md` §1a counts what book one's two moves cost.
 
 **No host to choose.** Every book is built by the platform's builder
 (`textbookproject2026-alt/quartz-book`) with one shared configuration, and served
 from a Cloudflare Pages project in the platform's account (`paid_by: platform`).
 The book repository holds only the book: no Quartz, no site configuration, no
-reader-side scripts. The design, Hypothes.is, the Edit / History / Suggest row,
+reader-side scripts. The design, the header (Contribute, History and the rest),
 paragraph numbers and the graph all come from the builder, so every book gets
 every later improvement at its next build.
 
@@ -101,8 +96,8 @@ the Pages project name and the hostname, and writes:
   in the entry is a guess.
 - `index.md`, the front page, filled in once from `scripts/seed-index.md`. From
   then on it is an ordinary page.
-- the managed files (`README.md`, `CONTRIBUTING.md`,
-  `admin/config.yml`), if you let it render them from the proposal.
+- the managed files (`README.md`, `CONTRIBUTING.md`, `.lycheeignore`), if you let
+  it render them from the proposal.
 
 It deliberately does **not** touch the registry, open a pull request, create a
 repository, a DNS record or a site. See "What cannot be automated" at the end.
@@ -129,8 +124,8 @@ fails a registry entry whose `live_branch` or `drafts_branch` is missing, and it
 fails an entry whose repository is private or does not exist.
 
 Then turn on branch protection for the live branch, requiring a pull request.
-The drafts branch stays unprotected: the browser editor and the console write to
-it.
+The drafts branch stays unprotected: the author site and readers' accepted
+proposals write to it.
 
 Two repository settings, for the Sunday community pages (contributors,
 derivatives, dashboard), which arrive as pull requests that merge themselves:
@@ -139,10 +134,8 @@ derivatives, dashboard), which arrive as pull requests that merge themselves:
 - **Settings → Actions → General → Workflow permissions → Allow GitHub Actions to
   create and approve pull requests**: on.
 
-No Hypothes.is token is needed. Without the `HYPOTHESIS_API_TOKEN` secret the
-Sunday annotation backup skips, green, and the dashboard counts the public layer
-anonymously. Add the secret later to start backups (`docs/annotation-restore.md`).
-A book with private annotation groups needs it for the dashboard too.
+No Hypothes.is token is needed: no book loads Hypothes.is at present (margin
+comments are coming soon for classes), and the annotation backup is not scheduled.
 
 ## Step 3 — hand the entry over (maintainer → platform owner)
 
@@ -154,7 +147,7 @@ Paste the entry as a new element of `books` in
 `textbookproject2026-alt/textbook-registry/registry.json` and open a pull request.
 
 **What CI checks for you.** `validate` covers the schema, duplicate slugs,
-domains, repositories and CMS hosts, aliases that belong to another book, a
+domains, repositories, aliases that belong to another book, a
 drafts branch equal to the live branch, a domain on a shared suffix
 (`*.pages.dev` and friends) for anything but a `static` `preview` book, and that
 no slug has been removed. `github-facts` checks the repository exists, is public
@@ -222,7 +215,7 @@ name leaves the site with no working Suggest an edit or editor.
 
 **6.2 (maintainer) — the layout.** The builder publishes **`index.md`,
 `chapters/`, `assets/`, `glossary.md` and `community/`**, and nothing else, so
-`admin/`, `docs/`, `templates/` and the scripts never reach readers. Two rules:
+`docs/`, `templates/` and the scripts never reach readers. Two rules:
 
 - The book is at the repository root, in `chapters/`, not in `content/`.
 - No file of the book's own at the root called `how-to-comment`: the builder adds
@@ -348,33 +341,8 @@ expect "Proposal opened" and a pull request from `proposed-edits/…` into
 
 ## Step 9 — the optional pieces
 
-**The browser editor (CMS).** Three things, and two of them are the platform
-owner's:
-
-1. (maintainer) A host for `admin/`: its own Cloudflare Pages project, built from
-   this same repository — production branch the **live** branch, framework preset
-   None, **build command empty**, **build output directory `admin`**. That last
-   setting is the important one: Cloudflare then uploads `admin/` and nothing
-   else, so the chapters never reach the CMS host, and Sveltia finds
-   `config.yml` at the root where it looks for it. The editor reads its config
-   from the live branch and writes to the drafts branch; those are different
-   things and both are correct.
-2. (platform owner) Add that hostname to the relay Worker's `ALLOWED_DOMAINS`. It
-   is a Worker variable in no repository, it is enforced, and until it names the
-   host the sign-in popup opens and closes with no error. Record the host in the
-   registry (`cms.host`) in the same change; the validator refuses a bare
-   `pages.dev`-style suffix there for the obvious reason.
-3. (maintainer) Give contributors **write** access to the repository. That is all
-   the editor's permissions are.
-
-   > The shared relay requests the scope `repo,user`, and this fork ignores any
-   > narrower scope the CMS asks for. A contributor who signs in hands the editor
-   > a token that can read and write **every repository they can access**,
-   > private ones included. Tell them before they sign in.
-
-   The single shared CMS host at `/<slug>/` is designed (`DESIGN.md` step 5b) and
-   **not built**. Until it is, every book that wants the editor needs its own
-   Pages project and its own allowlist entry.
+**The browser editor (CMS).** Retired (19 Dec 2026): authors and contributors edit
+in the author site and the book's own **Edit this page**. Nothing to set up.
 
 **Analytics.** Nothing to set up. The platform has one Plausible site,
 `confused4now.org` (the registry's `platform.analytics`), and the builder gives
@@ -383,9 +351,8 @@ its script to every `live` book, counting only on the book's own hostname
 refuses one. Its figures are that site's, filtered to the book's hostname, and
 the dashboard page links there.
 
-**Annotation.** Hypothes.is needs no per-book setup; the builder embeds it. Only
-private groups are recorded in the registry, and per-cohort groups were decided
-against for book one.
+**Annotation.** Not in use: margin comments are coming soon for classes, and no
+book loads Hypothes.is.
 
 **The authoring console.** Nothing to configure. It fetches the registry at
 launch, and it shows a book to whoever has push access to that book's repository.
@@ -455,10 +422,7 @@ Honestly, and in order of how much of the setup they account for.
    `<slug>` CNAMEs from `registry.json` with a scoped Cloudflare token. It does
    not exist. Until then a book's record is typed by hand by whoever holds the
    zone, and nothing checks that the set of records matches the set of books.
-4. **The relay allowlist.** `ALLOWED_DOMAINS` is a Worker variable in no
-   repository, edited by hand. `DESIGN.md` step 5a plans for CI to generate it
-   from the registry's `cms.host` values. Also not built. It is checked by nothing
-   and is printed as "not checkable" on every parity run.
+4. **The relay allowlist.** Gone with the browser editor (19 Dec 2026).
 5. **The book's weekly jobs.** Done (27 Sep 2026): contributors, the project
    dashboard, derivatives and the annotation backup are `quartz-book`'s reusable
    workflows, and this template carries a short caller for each

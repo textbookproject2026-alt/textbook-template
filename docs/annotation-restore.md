@@ -1,5 +1,8 @@
 # Annotation backups, and what restoring them actually involves
 
+> **Not in use (19 Dec 2026).** No book loads Hypothes.is and the weekly backup is
+> not scheduled; the workflow and script are kept for when margin comments return.
+
 Every Sunday at 03:00 UTC, an automated job takes a copy of the textbook's
 Hypothes.is annotations and commits it to this repository. This page explains
 what those copies contain, where to find them, and — the part people usually
