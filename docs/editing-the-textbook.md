@@ -350,17 +350,39 @@ History is read by looking at the page itself, as on the Wayback Machine:
   it, and what that change did is marked in the text, removed words struck in
   red, added words in green, with the ¶ numbers as always. **‹** steps back a
   version (**As it was on 30 Nov 2026**, down to **First published**) and
-  **›** forward. **Next change ↓** jumps from one change to the next; long
+  **›** forward. Under the date, between **‹** and **›**, is the page's
+  **timeline**: a line from its first publish to today with a dot for each
+  version, placed by date and sized by how much changed (the same three sizes as
+  the grid's shades). The version you're reading is the larger filled dot;
+  months are labelled under the line and releases are ticks above it. Tap a dot
+  to open that version, or drag along the line: the date shows above your finger
+  and the version opens when you let go (on a keyboard, ← and → step through).
+  Dots too close to tell apart become one dot with a count; tapping it zooms to
+  that month (tap again for its days, **All** to zoom out). Scrolling down
+  shrinks the bar to the date and **‹ ›**; scrolling up brings the rest back.
+  **Next change ↓** jumps from one change to the next; long
   stretches nothing changed in fold to one line, **¶ 4–8 unchanged**, which opens
   on a tap. **Compare with…** picks another date and shows everything that changed
-  between the two. **Back to today** leaves history mode; **Whole book** opens the
+  between the two, with both dates marked on the timeline and the stretch
+  between them shaded. **Back to today** leaves history mode; **Whole book** opens the
   book's grid.
 - **The book's `/history` page** is one grid: the book's pages down the side, in
   Contents order (concept pages in one row that opens), months along the top, the
   newest on the right. A filled square is a month that page changed; the darker,
   the more it changed, measured against the book's own changes. Tap a square to
   read the page as it was at the end of that month. Releases (the yearly `v*`
-  tags, see `releasing-versions.md`) are marked on their month.
+  tags, see `releasing-versions.md`) are marked on their month. Above the grid,
+  on the same months, the **book's timeline** has a dot for each day something was
+  published, sized by how much changed that day. Tap one and that day's squares
+  are outlined, with a line naming what was published (**Published 30 Nov 2026:
+  Chapter 3, Glossary**), each name a link to that page as it was then. The
+  address becomes `/history?day=2026-11-30`, which you can share.
+- **An old version looks as the page did.** It is built the same way as the
+  page, so tables, maths, code, callouts, footnotes and pictures appear as they
+  were (a picture changed since shows as it was then). Links in it are live and
+  go to the page as it is today, marked **↗ current**. A changed paragraph shows
+  its words struck and added; a changed table, formula or code block is shown
+  whole, the old one in red and then the new one in green.
 
 Every one of these is a plain link or page, so it all works without JavaScript,
 and every address can be shared. Suggestions, notes and what you declined aren't
